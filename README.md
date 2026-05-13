@@ -1,15 +1,36 @@
-Welcome to your new dbt project!
+# Olist E-commerce Analytics — dbt + BigQuery
 
-### Using the starter project
+## Overview
+End-to-end dbt project modeling Brazilian e-commerce data
+into a star schema for business analytics.
+Built as a hands-on data engineering project using dbt Core and Google BigQuery.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Architecture
+Raw CSVs (BigQuery) → Staging → Intermediate → Mart
 
+## Models
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+| Layer | Model | Description |
+|-------|-------|-------------|
+| Staging | stg_orders | Cleaned orders with timestamps |
+| Staging | stg_customers | Cleaned customer data |
+| Staging | stg_payments | Cleaned payment transactions |
+| Staging | stg_order_items | Cleaned order line items |
+| Intermediate | int_orders_with_payments | Orders joined with payment data |
+| Mart | fct_orders | Final fact table for order analytics |
+| Mart | dim_customers | Customer dimension with state aggregates |
+
+## Data Quality Tests
+- Uniqueness and not-null checks on all primary keys
+- Accepted values validation on payment types
+- 7 tests, all passing
+
+## Stack
+- Google BigQuery (data warehouse)
+- dbt Core 1.11 (transformation + testing)
+- Python 3.9
+
+## Dataset
+Brazilian E-commerce dataset by Olist — 100k orders with
+payment, customer, and product information.
+Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
